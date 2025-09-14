@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Options</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      margin: 20px;
+    }
+    input[type="radio"] {
+      accent-color: #105628e3;
+      margin-right: 15px;
+      cursor: pointer;
+   }
+    .product-options {
+      width: 350px;
+    }
+    .option {
+      outline: 2px solid #ddd;
+      border-radius: 4px;
+      padding: 20px;
+      margin-bottom: 30px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .option.active {
+      outline: 3px solid #105628e3;
+      background: #f0f9f3;
+    }
+    .discount {
+      background: #105628e3;
+      color: #fff;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-left: 6px;
+    }
+    .most-popular {
+      position: absolute;
+      top: -12px;
+      right: 10px;
+      background: #105628e3;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .price {
+      float: right;
+      font-weight: bold;
+    }
+    .old-price {
+      display: block;
+      font-size: 12px;
+      color: #aaa;
+      text-decoration: line-through;
+    }
+    .details {
+      margin-top: 10px;
+      display: none;
+    }
+    .details select {
+      margin: 5px;
+      padding: 5px;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 15px;
+      font-weight: bold;
+      display:flex; 
+      justify-content:space-between; 
+      margin-bottom:20px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      background: #105628e3;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover {
+      background: #2d6b42e3;
+    }
+.container {
+	border:1px
+}
+  </style>
+</head>
+<body>
+<div class= "container">
+  <div class="product-options">
+    <!-- 1 Unit -->
+    <div class="option" data-price="10.00">
+      <label>
+        <input type="radio" name="unit">
+        1 Unit <span class="discount">10% Off</span>
+        <span class="price">$10.00 USD <span class="old-price">$24.00 USD</span></span>
+      </label>
+      <p>Standard Price</p>
+      <div class="details">
+        <p>Size & Colour:</p>
+        <div>
+          #1 
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Black</option><option>White</option><option>Dark Green</option></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 Unit -->
+    <div class="option" data-price="18.00">
+      <span class="most-popular">MOST POPULAR</span>
+      <label>
+        <input type="radio" name="unit">
+        2 Unit <span class="discount">20% Off</span>
+        <span class="price">$18.00 USD <span class="old-price">$48.00 USD</span></span>
+      </label>
+      <div class="details">
+        <p>Size & Colour:</p>
+        <div>
+          #1 
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Black</option><option>White</option><option>Dark Green</option></select>
+        </div>
+        <div>
+          #2 
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Black</option><option>White</option><option>Dark Green</option></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Unit -->
+    <div class="option" data-price="24.00">
+      <label>
+        <input type="radio" name="unit">
+        3 Unit <span class="discount">30% Off</span>
+        <span class="price">$24.00 USD <span class="old-price">$72.00 USD</span></span>
+      </label>
+      <div class="details">
+        <p>Size & Colour:</p>
+        <div>
+          #1 
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Black</option><option>White</option><option>Dark Green</option></select>
+        </div>
+        <div>
+          #2 
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Black</option><option>White</option><option>Dark Green</option></select>
+        </div>
+        <div>
+          #3 
+          <select><option>S</option><option>M</option><option>L</option></select>
+          <select><option>Black</option><option>White</option><option>Dark Green</option></select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+  <p style="color:#105628e3; margin:0;">Free Delivery</p>
+  <p style="margin:0;">Total : $<span id="total">0.00</span> USD</p>
+</div>
+
+    <button class="btn">+ Add to Cart</button>
+  </div>
+</div>
+
+  <script>
+    const options = document.querySelectorAll('.option');
+    const total = document.getElementById('total');
+
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        // Reset all options
+        options.forEach(o => {
+          o.classList.remove('active');
+          o.querySelector('input').checked = false;
+          const details = o.querySelector('.details');
+          if (details) details.style.display = 'none';
+        });
+
+        // Activate clicked one
+        option.classList.add('active');
+        option.querySelector('input').checked = true;
+        total.textContent = option.dataset.price;
+
+        // Show details if available
+        const details = option.querySelector('.details');
+        if (details) details.style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
